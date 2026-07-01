@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lora-from-scratch"
+version = "0.1.0"
+description = "LoRA / parameter-efficient fine-tuning implemented and validated from scratch in numpy: low-rank adapters, a gradient check, and the param-efficiency and reduced-forgetting story that motivates LoRA."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Taha Siddiqui", email = "work.tahasiddiqui@gmail.com" }]
+keywords = ["lora", "peft", "fine-tuning", "numpy", "from-scratch", "deep-learning", "llm"]
+dependencies = [
+  "numpy>=1.26",
+  "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+lora = "lora_scratch.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lora_scratch"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4"]
+ignore = ["E501", "B008", "UP042"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
